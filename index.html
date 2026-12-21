@@ -354,7 +354,7 @@ body.dlg #cur{opacity:0!important}
 .igt .igi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffffe0;color:#7a5cd6;font-size:16px;box-shadow:0 8px 20px #6a3fa033}
 .igt b{font:400 26px/1 "Instrument Serif",serif}
 .igt em{font:500 10.5px "Geist Mono",monospace;font-style:normal;opacity:.9}
-.wk .igt{padding-bottom:40px}
+.wk .igt{place-content:start center;padding-top:16%}.wk .igt em{display:none}.wdi .igt b{font-size:15px;line-height:1.05;padding:0 4px}
 .wdi .wt{position:relative}.wdi .igt{gap:3px}.wdi .igt .igi{width:30px;height:30px;font-size:12px}.wdi .igt b{font-size:18px}.wdi .igt em{display:none}
 #lb .igb{display:grid;justify-items:center;gap:14px;animation:slideIn .4s cubic-bezier(.2,1.2,.4,1)}
 #lb .igb iframe{width:min(400px,92vw);height:min(calc(100dvh - 250px),720px);border:0;border-radius:14px;background:#fff}
@@ -618,7 +618,7 @@ const CO={
   did:['Pick the topic and write the hook and script for every Reel, in Hinglish, built to be saved and shared. A video editor then produces it.','Write the captions, post and schedule, then read Insights (reach, saves, follows) to decide what gets made next.','Grew aloo_finance from 35K to 51K followers in one month (+45.7%) with no paid ads, then to 59K.','Published 1–2 pieces a day across carousels and Reels, driving 635K+ views, 51K+ likes and 500+ webinar sign-ups.','Launched The Finance Growth Circle, a 500-member WhatsApp community.','Set up ManyChat comment-to-DM flows so comments on lead-magnet posts turned into captured leads.','Grew @sara_profitse from 0 to 2,000 followers in 15 days.','Designed a 10-course business-learning catalogue modelled on Seekho and MasterApp.'],
   tags:['Instagram growth','Hinglish hooks','ManyChat','WhatsApp community','Course design'],
   links:[['aloo_finance on Instagram','https://www.instagram.com/aloo_finance/'],['@sara_profitse on Instagram','https://www.instagram.com/sara_profitse/']],
-  work:[{t:'ig',k:'reel',id:'Dg-CyCUiix6',cap:'Reel 1 · aloo_finance',by:'Hook & script by me'},{t:'ig',k:'reel',id:'DgSiu8XJoEf',cap:'Reel 2 · aloo_finance',by:'Hook & script by me'},{t:'ig',k:'reel',id:'Dgmukd6xZou',cap:'Reel 3 · aloo_finance',by:'Hook & script by me'},{t:'ig',k:'reel',id:'DgxNf-kRcij',cap:'Reel 4 · aloo_finance',by:'Hook & script by me'},{t:'ig',k:'p',id:'DgphSvFkZph',cap:'Post 1 · aloo_finance',by:'Topic & caption by me'},{t:'ig',k:'p',id:'Dg7gJCzGLCC',cap:'Post 2 · aloo_finance',by:'Topic & caption by me'},{t:'img',src:'img/profitse-guide.webp',th:'img/profitse-guide-t.webp',cap:'Government business-scheme guide · lead magnet'}],deck:null,letter:''},
+  work:[{t:'ig',k:'reel',id:'Dg-CyCUiix6',cap:'Auto-rickshaw business idea · Day 23',by:'sara_by_yuga · hook & script by me',v:'97.6K'},{t:'ig',k:'reel',id:'DgSiu8XJoEf',cap:'Blinkit franchise, explained · Day 12',by:'sara_by_yuga · hook & script by me',v:'95.2K'},{t:'ig',k:'reel',id:'Dgmukd6xZou',cap:'The matar business · Day 17',by:'sara_by_yuga · hook & script by me',v:'26.2K'},{t:'ig',k:'reel',id:'DgxNf-kRcij',cap:'Mushroom business · comment-to-DM guide',by:'sara_by_yuga · hook & script by me',v:'28.6K'},{t:'ig',k:'p',id:'DgphSvFkZph',cap:'Carousel · MUDRA loan story',by:'sara_by_yuga · topic & caption by me'},{t:'ig',k:'p',id:'Dg7gJCzGLCC',cap:'Carousel · ₹10 lakh loan with no collateral',by:'sara_by_yuga · topic & caption by me'},{t:'img',src:'img/profitse-guide.webp',th:'img/profitse-guide-t.webp',cap:'Government business-scheme guide · lead magnet'}],deck:null,letter:''},
  stealth:{n:'CarbonTatva AI',r:'Marketing & Outreach Consultant',d:'May 2026 – Sep 2026 · Remote',ic:'stack',
   ab:'A carbon-intelligence AI company. I worked with its team on a consulting project run with 180 Degrees Consulting MUJ.',
   st:[['66','target enterprises mapped'],['13','industries covered'],['9','competitors benchmarked']],
@@ -670,7 +670,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $$('.cob').forEach(b=>{b.addEventListener('click',()=>openCo(b.dataset.co));});
 
 
-const igTile=m=>`<span class="igt ${m.k}"><span class="igi">${m.k==='reel'?'▶':'▦'}</span><b>${m.k==='reel'?'Reel':'Post'}</b><em>Watch on Instagram</em></span>`;
+const igTile=m=>`<span class="igt ${m.k}"><span class="igi">${m.k==='reel'?'▶':'▦'}</span><b>${m.v?m.v+' views':m.k==='reel'?'Reel':'Post'}</b><em>Watch on Instagram</em></span>`;
 const igUrl=m=>`https://www.instagram.com/${m.k}/${m.id}/`;
 /* experience cards: hover opens a work drawer */
 $$('.job[data-job]').forEach(j=>{const k=j.dataset.job,c=CO[k];
