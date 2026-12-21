@@ -376,6 +376,35 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
 #lb.one .lp,#lb.one .ln{visibility:hidden}
 @media(max-width:600px){dialog#lb[open]{grid-template-columns:0 1fr 0}#lb .lp,#lb .ln{position:fixed;bottom:18px;width:52px;height:52px}#lb .lp{left:calc(50% - 64px)}#lb .ln{right:calc(50% - 64px)}#lb figure{padding:60px 8px 84px}#lb .lm img,#lb .lm video{max-height:calc(100dvh - 190px)}}
 
+.pjg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.pj2{position:relative;background:var(--card);border:1.5px dashed #cdb8ff;border-radius:28px;padding:28px;display:grid;gap:12px;align-content:start;transition:transform .4s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.pj2:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 40px #a58cff26}
+.pj2 .ic{position:absolute;top:22px;right:22px;width:52px;height:52px;animation:bob 3.4s ease-in-out infinite}
+.pj2 h3{font:400 34px/1.05 "Instrument Serif",serif;padding-right:60px}
+.pj2 p{color:var(--soft);max-width:44ch}
+.pj2 small{font:500 12px "Geist Mono",monospace;color:var(--soft)}
+.pst{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:500 12px "Geist Mono",monospace;background:#fff3d6;border-radius:99px;padding:6px 12px}
+.pst b{width:8px;height:8px;border-radius:50%;background:#f5a623;animation:pulse 1.6s ease-in-out infinite}
+.pbar{height:8px;border-radius:99px;background:var(--pill);overflow:hidden;margin-top:6px}
+.pbar span{display:block;height:100%;width:0;border-radius:inherit;background:var(--grad);transition:width 1.4s cubic-bezier(.2,.9,.3,1) .3s}
+.pj2.in .pbar span,.pj2:not(.rv) .pbar span{width:var(--p)}
+@keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+.adm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.adm .al{font:italic 400 26px/1.2 "Instrument Serif",serif;margin:6px 0 18px}
+.adm p{max-width:46ch;margin-bottom:14px}
+.adm .take{background:var(--pill);border-radius:18px;padding:14px 18px}
+.adm .dis{font:500 12px "Geist Mono",monospace;color:var(--soft)}
+.phone{position:relative;justify-self:center;width:min(100%,340px);aspect-ratio:9/16;border-radius:44px;padding:56px 16px 20px;background:linear-gradient(160deg,#d9c8ff,#ffc1dc 55%,#ffd9b8);border:8px solid #2a1f33;box-shadow:0 30px 70px #6a3fa033;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.phone::before{content:"";position:absolute;top:12px;left:50%;width:90px;height:24px;border-radius:99px;background:#2a1f33;transform:translateX(-50%)}
+.ptime{font:300 64px/1 Geist,sans-serif;color:#fff;text-align:center;letter-spacing:-.02em}
+.pdate{font:500 12px "Geist Mono",monospace;color:#fffc;text-align:center;margin-bottom:12px}
+.nf{background:#ffffffd9;backdrop-filter:blur(8px);border-radius:20px;padding:11px 14px;opacity:0;transform:translateY(-24px) scale(.96);transition:opacity .5s,transform .7s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(.4s + var(--d)*.45s)}
+.phone.in .nf,.phone:not(.rv) .nf{opacity:1;transform:none}
+.nf .na{display:flex;align-items:center;gap:6px;font:500 10.5px "Geist Mono",monospace;color:var(--soft);margin-bottom:3px}
+.nf .na img{width:16px;height:16px;border-radius:5px}
+.nf b{font-size:14px}.nf p{font-size:13px;line-height:1.35;color:#4a3d55;margin:2px 0 0}
+@media(max-width:760px){.adm{grid-template-columns:minmax(0,1fr)}.ptime{font-size:52px}.phone{aspect-ratio:auto;width:min(100%,320px);padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{transform:none;opacity:1}#cur{display:none}}
 </style>
 </head>
@@ -505,6 +534,45 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
     </div>
     <span class="no">03</span>
    </article>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="wrap">
+  <div class="head rv"><div><span class="kick">Side projects</span><h2>On my <em>desk</em></h2></div><p>Work I'm doing on my own, outside any internship. Results go up when they're done.</p></div>
+  <div class="pjg">
+   <article class="pj2 rv" style="--p:45%">
+    <span class="pst"><b></b>In progress</span><i class="ic" data-i="chat"></i>
+    <h3>Comment-to-DM teardown</h3>
+    <p>I'm testing the comment-to-DM journeys of 10 Indian brands and creators: how fast the DM lands, what it promises, and what it asks for next.</p>
+    <div class="pbar"><span></span></div><small>Output: a scored teardown and what I'd change</small>
+   </article>
+   <article class="pj2 rv" style="--p:25%">
+    <span class="pst"><b></b>In progress</span><i class="ic" data-i="save"></i>
+    <h3>What gets saved</h3>
+    <p>An audit of 50 posts from a finance creator: which hooks earn saves, which formats get shared, and what to post more of.</p>
+    <div class="pbar"><span></span></div><small>Output: a short audit with a posting plan</small>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="admire">
+ <div class="wrap adm">
+  <div class="rv">
+   <span class="kick">Marketing I admire</span>
+   <h2>Swiggy &amp; <em>Instamart</em></h2>
+   <p class="al">Why I screenshot their push notifications.</p>
+   <p>Most brands waste the lock screen on "Hurry, 20% off". Swiggy treats every notification like a line of copy that has to earn the tap.</p>
+   <p class="take"><b>What I take into my work:</b> write every hook like it has to win a lock screen, then judge it by opens and saves, not likes.</p>
+   <small class="dis">My take · not affiliated with Swiggy</small>
+  </div>
+  <div class="phone rv" aria-label="Three lessons, shown as phone notifications">
+   <span class="ptime">9:41</span><span class="pdate">What I learnt from them</span>
+   <div class="nf" style="--d:0"><span class="na"><img src="img/logo.webp" alt="">Aadya's notes · now</span><b>Lesson 1: the push is copy</b><p>A notification is an ad slot most brands waste. Write it like a headline.</p></div>
+   <div class="nf" style="--d:1"><span class="na"><img src="img/logo.webp" alt="">Aadya's notes · 2m ago</span><b>Lesson 2: ride the moment</b><p>Show up when people are already talking: match nights, festivals, rain.</p></div>
+   <div class="nf" style="--d:2"><span class="na"><img src="img/logo.webp" alt="">Aadya's notes · 5m ago</span><b>Lesson 3: one voice</b><p>The app, the push and the feed sound like the same friend.</p></div>
   </div>
  </div>
 </section>
