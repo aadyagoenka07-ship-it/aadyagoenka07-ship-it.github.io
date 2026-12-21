@@ -122,6 +122,21 @@ h1 .g{display:inline-block;animation:pop 1s .55s cubic-bezier(.3,1.6,.5,1) both;
 .job li .ic{width:26px;height:26px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .job:hover li .ic{transform:rotate(-10deg) scale(1.15)}
 .job li b{font-weight:650}
+.job .wd{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,1.2,.4,1) .12s}
+.job .wd>div{overflow:hidden;min-height:0}
+.job:hover .wd,.job:focus-within .wd{grid-template-rows:1fr}
+.wdi{border-top:1px dashed var(--line);margin-top:4px;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;opacity:0;transform:translateY(-8px);transition:opacity .35s .15s,transform .45s cubic-bezier(.3,1.5,.5,1) .15s}
+.job:hover .wdi,.job:focus-within .wdi{opacity:1;transform:none}
+.wdi .wl{flex:1 0 100%;font:500 11.5px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.wdi .ws{background:var(--pill);border-radius:16px;padding:10px 14px;min-width:110px}
+.wdi .ws b{display:block;font:400 28px/1 "Instrument Serif",serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wdi .ws small{font:500 11.5px/1.3 "Geist Mono",monospace;color:var(--soft)}
+.wdi .wt{width:92px;height:116px;border-radius:14px;overflow:hidden;border:1px solid var(--line);padding:0;background:var(--pill);cursor:zoom-in;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.wdi .wt:hover{transform:rotate(-3deg) scale(1.06)}
+.wdi .wt img{width:100%;height:100%;object-fit:cover;display:block}
+.wdi .wo{margin-left:auto}
+@media(hover:none),(max-width:760px){.job .wd{grid-template-rows:1fr}.wdi{opacity:1;transform:none;padding-top:14px;gap:10px}.wdi .wl,.wdi .ws{display:none}.wdi .wt{width:64px;height:80px}.wdi .wo{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.job .wd,.wdi{transition:none}}
 @media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}.tl{padding-left:34px}.tl::before,.tl .fill{left:9px}.job::before{left:-33px}}
 
 /* projects */
@@ -385,7 +400,7 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
  <div class="wrap">
   <div class="head rv"><div><span class="kick">Experience</span><h2>Where I've <em>worked</em></h2></div><p>Real brands, real audiences, real numbers.</p></div>
   <div class="tl" id="tl"><span class="fill" id="tlf"></span>
-   <article class="job rv">
+   <article class="job rv" data-job="profitse">
     <div><span class="dt">Jul 2026 – Present</span><h3>Social Media Intern</h3><p class="co"><button class="cob" type="button" data-co="profitse">ProfitSe<span>↗</span></button> · Content &amp; Growth</p><p class="mt">Part-time · Remote · <a class="ig" href="https://www.instagram.com/aloo_finance/" target="_blank" rel="noopener">aloo_finance</a></p></div>
     <ul>
      <li><i class="ic" data-i="chart"></i><span>Grew <a class="ig" href="https://www.instagram.com/aloo_finance/" target="_blank" rel="noopener">aloo_finance</a> from <b>35K to 51K followers (+45.7%) in one month</b> with no paid ads, then to <b>59K</b> over the next three months.</span></li>
@@ -394,7 +409,7 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
      <li><i class="ic" data-i="stack"></i><span>Designed a <b>10-course business-learning catalogue</b> modelled on Seekho and MasterApp: my first product work.</span></li>
     </ul>
    </article>
-   <article class="job rv">
+   <article class="job rv" data-job="stealth">
     <div><span class="dt">May 2026 – Sep 2026</span><h3>Marketing &amp; Outreach Consultant</h3><p class="co"><button class="cob" type="button" data-co="stealth">CarbonTatva AI<span>↗</span></button></p><p class="mt">Remote · with 180 Degrees Consulting MUJ</p></div>
     <ul>
      <li><i class="ic" data-i="stack"></i><span>Mapped <b>66 target enterprises across 13 industries</b>, and the procurement, sustainability, operations and C-suite decision-makers to reach for demos.</span></li>
@@ -402,21 +417,21 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
      <li><i class="ic" data-i="mega"></i><span>Recommended <b>regulatory-trigger marketing</b> around CBAM, BRSR, the GHG Protocol and CCTS, plus customer-product mapping.</span></li>
     </ul>
    </article>
-   <article class="job rv">
+   <article class="job rv" data-job="helium">
     <div><span class="dt">Apr 2026 – Jul 2026</span><h3>Marketing Designer Intern</h3><p class="co"><button class="cob" type="button" data-co="helium">Helium Smart Air<span>↗</span></button></p><p class="mt">Internship · Remote · IIT Kanpur-incubated</p></div>
     <ul>
      <li><i class="ic" data-i="brush"></i><span>Created <b>15–20 social posts and 10 email creatives</b>, and edited 5–6 Reels for pre-launch marketing.</span></li>
      <li><i class="ic" data-i="mega"></i><span>Designed Amazon A+ content and dealer-location graphics, and produced AI voiceovers with ElevenLabs.</span></li>
     </ul>
    </article>
-   <article class="job rv">
+   <article class="job rv" data-job="c180">
     <div><span class="dt">Aug 2025 – Present</span><h3>Senior Consultant</h3><p class="co"><button class="cob" type="button" data-co="c180">180 Degrees Consulting MUJ<span>↗</span></button></p><p class="mt">Design &amp; Consulting · On-site</p></div>
     <ul>
      <li><i class="ic" data-i="chart"></i><span>Delivered projects for startups and non-profits, including a <b>go-to-market strategy for a B2B SaaS client</b>.</span></li>
      <li><i class="ic" data-i="save"></i><span>Turn research into structured briefs, recommendations and decks, and lead design for client deliverables.</span></li>
     </ul>
    </article>
-   <article class="job rv">
+   <article class="job rv" data-job="srf">
     <div><span class="dt">Aug 2025 – Present</span><h3>Publicity &amp; Outreach Lead</h3><p class="co"><button class="cob" type="button" data-co="srf">Student Research Forum<span>↗</span></button></p><p class="mt">Part-time · On-site</p></div>
     <ul>
      <li><i class="ic" data-i="mega"></i><span>Lead publicity for research events and publications, driving <b>100+ registrations</b>.</span></li>
@@ -639,9 +654,20 @@ const openCo=k=>{const c=CO[k];hidePeek();
  wire(c);dlg.showModal();document.body.classList.add('dlg');dlg.querySelector('.in').scrollTop=0};
 dlg.addEventListener('close',()=>document.body.classList.remove('dlg'));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-$$('.cob').forEach(b=>{b.addEventListener('click',()=>openCo(b.dataset.co));
- if(fine){b.addEventListener('pointerenter',()=>showPeek(b));b.addEventListener('pointerleave',hidePeek)}});
+$$('.cob').forEach(b=>{b.addEventListener('click',()=>openCo(b.dataset.co));});
 
+
+/* experience cards: hover opens a work drawer */
+$$('.job[data-job]').forEach(j=>{const k=j.dataset.job,c=CO[k];
+ const items=[...c.work.map((m,i)=>({m,i,list:c.work}))];
+ if(c.letter&&c.letter.img)items.push({m:{t:'img',src:c.letter.img,cap:c.letter.label},i:0,list:[{t:'img',src:c.letter.img,cap:c.letter.label}]});
+ const st=c.st.slice(0,3);
+ const d=document.createElement('div');d.className='wd';
+ d.innerHTML=`<div><div class="wdi"><span class="wl">${items.length?'My work':'Highlights'}</span>${st.map(([a,b])=>`<div class="ws"><b>${esc(a)}</b><small>${esc(b)}</small></div>`).join('')}${items.map((x,n)=>`<button class="wt" type="button" data-n="${n}" aria-label="Open ${esc(x.m.cap||'work')}"><img src="${x.m.th||x.m.src}" alt="" loading="lazy"></button>`).join('')}<button class="btn main wo" type="button">${c.deck?'Open the deck':'Open full work'} →</button></div></div>`;
+ j.appendChild(d);
+ d.querySelectorAll('.wt').forEach(b=>b.onclick=()=>{const x=items[+b.dataset.n];openLb(x.list,x.i)});
+ d.querySelector('.wo').onclick=()=>openCo(k);
+});
 /* creatives gallery + deck viewer + lightbox */
 const thumb=(m,i)=>`<button class="wk" type="button" data-i="${i}" aria-label="Open ${esc(m.cap||'creative '+(i+1))}">${m.t==='vid'?`<video src="${m.src}"${m.poster?` poster="${m.poster}"`:''} muted loop playsinline preload="metadata"></video><span class="pl">▶</span>`:`<img src="${m.th||m.src}" alt="${esc(m.cap||'')}" loading="lazy">`}${m.cap||m.by?`<small>${m.cap?esc(m.cap):''}${m.by?`<i>${esc(m.by)}</i>`:''}</small>`:''}</button>`;
 const deckHTML=d=>`<h4>The deck <em>${d.slides.length} slides</em></h4><div class="dk"><p class="dkt">${esc(d.title)}</p>
