@@ -360,6 +360,10 @@ body.dlg #cur{opacity:0!important}
 #lb .igb iframe{width:min(400px,92vw);height:min(calc(100dvh - 250px),720px);border:0;border-radius:14px;background:#fff}
 #lb .igb .btn{border-radius:999px;width:auto;height:auto;font-size:15px;min-height:44px}
 @media(max-width:600px){#lb .igb iframe{height:calc(100dvh - 320px)}}
+.wk .pgc{position:absolute;top:10px;left:10px;font:500 11px "Geist Mono",monospace;background:#fffe;color:#2a1f33;border-radius:99px;padding:4px 9px}
+.cq{margin:26px 0 6px;padding:22px 24px;border-radius:22px;background:var(--pill);position:relative}
+.cq p{font:italic 400 clamp(20px,2.2vw,26px)/1.3 "Instrument Serif",serif}
+.cq cite{display:block;margin-top:10px;font:500 12px "Geist Mono",monospace;font-style:normal;color:var(--soft)}
 dialog#lb{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;color:#fff;display:none}
 dialog#lb[open]{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;animation:fadeIn .3s ease}
 dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
@@ -692,7 +696,7 @@ const CO={
   st:[['66','target enterprises mapped'],['13','industries covered'],['9','competitors benchmarked']],
   did:['Mapped 66 target enterprises across 13 industries, and identified the procurement, sustainability, operations and C-suite decision-makers for GTM planning and demos.','Benchmarked 9 sustainability and carbon-intelligence competitors.','Recommended regulatory-trigger marketing built around CBAM, BRSR, the GHG Protocol and CCTS.','Mapped which customers fit which products, and how to engage each industry.','Built account-specific outreach angles and GTM positioning from industry survey data.'],
   tags:['Account research','Competitor benchmarking','GTM strategy','Climate regulation','B2B outreach'],
-  links:[],work:[],deck:null,letter:{img:'img/carbontatva-certificate.webp',label:'Certificate of project engagement'}},
+  links:[],work:[{t:'img',src:'img/ct/d1-01.webp',th:'img/ct/d1-t.webp',cap:'Deliverable 1 · Regulatory trigger-based marketing strategy',by:'Team deliverable · 180DC MUJ',pages:['img/ct/d1-01.webp']},{t:'img',src:'img/ct/d2-01.webp',th:'img/ct/d2-t.webp',cap:'Deliverable 2 · High-intent customer & product mapping',by:'Team deliverable · 180DC MUJ',pages:['img/ct/d2-01.webp','img/ct/d2-02.webp','img/ct/d2-03.webp','img/ct/d2-04.webp','img/ct/d2-05.webp','img/ct/d2-06.webp','img/ct/d2-07.webp','img/ct/d2-08.webp','img/ct/d2-09.webp','img/ct/d2-10.webp','img/ct/d2-11.webp','img/ct/d2-12.webp','img/ct/d2-13.webp','img/ct/d2-14.webp','img/ct/d2-15.webp','img/ct/d2-16.webp']},{t:'img',src:'img/ct/d3-01.webp',th:'img/ct/d3-t.webp',cap:'Deliverable 3 · Government & industry engagement strategy',by:'Team deliverable · 180DC MUJ',pages:['img/ct/d3-01.webp','img/ct/d3-02.webp','img/ct/d3-03.webp','img/ct/d3-04.webp','img/ct/d3-05.webp','img/ct/d3-06.webp','img/ct/d3-07.webp','img/ct/d3-08.webp','img/ct/d3-09.webp','img/ct/d3-10.webp','img/ct/d3-11.webp','img/ct/d3-12.webp','img/ct/d3-13.webp','img/ct/d3-14.webp','img/ct/d3-15.webp','img/ct/d3-16.webp','img/ct/d3-17.webp','img/ct/d3-18.webp','img/ct/d3-19.webp','img/ct/d3-20.webp','img/ct/d3-21.webp','img/ct/d3-22.webp','img/ct/d3-23.webp','img/ct/d3-24.webp','img/ct/d3-25.webp']}],deck:{title:'Project casefile · 180 Degrees Consulting MUJ × CarbonTatva AI',slides:['img/ct/case-01.webp','img/ct/case-03.webp','img/ct/case-04.webp','img/ct/case-05.webp','img/ct/case-06.webp','img/ct/case-07.webp','img/ct/case-08.webp','img/ct/case-09.webp','img/ct/case-10.webp']},quote:{q:'Their structured approach to market research, audience understanding, competitor analysis, and content strategy provided us with actionable insights that helped strengthen our positioning and communication strategy.',who:'Hari Shankar Upadhyay, Director, CarbonTatva AI'},letter:{img:'img/carbontatva-certificate.webp',label:'Certificate of project engagement'}},
  helium:{n:'Helium Smart Air',r:'Marketing Designer Intern',d:'Apr 2026 – Jul 2026 · Internship · Remote',ic:'mega',
   ab:'An IIT Kanpur-incubated air-purifier brand. I worked directly with the founding team.',
   st:[['15–20','social posts'],['10','email creatives'],['5–6','Reels edited']],
@@ -727,6 +731,7 @@ const openCo=k=>{const c=CO[k];hidePeek();
  ${c.deck?deckHTML(c.deck):''}
  ${c.work.length?`<h4>Creatives <em>${c.work.length}</em></h4><div class="wg">${c.work.map(thumb).join('')}</div>`:''}
  ${c.st.length?`<h4>Results</h4><div class="st">${c.st.map(([a,b],i)=>`<div style="--i:${i}"><b>${esc(a)}</b><small>${esc(b)}</small></div>`).join('')}</div>`:''}
+ ${c.quote?`<blockquote class="cq"><p>“${esc(c.quote.q)}”</p><cite>${esc(c.quote.who)}</cite></blockquote>`:''}
  <h4>What I did</h4><ul>${c.did.map((t,i)=>`<li style="--i:${i}">${esc(t)}</li>`).join('')}</ul>
  <h4>Skills used</h4><div class="tg2">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
  <h4>Proof</h4><div class="lk">${letter}${c.links.map(([t,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>
@@ -748,11 +753,11 @@ $$('.job[data-job]').forEach(j=>{const k=j.dataset.job,c=CO[k];
  const d=document.createElement('div');d.className='wd';
  d.innerHTML=`<div><div class="wdi"><span class="wl">${items.length?'My work':'Highlights'}</span>${st.map(([a,b])=>`<div class="ws"><b>${esc(a)}</b><small>${esc(b)}</small></div>`).join('')}${st.length&&items.length>2?'<i class="wbr"></i>':''}${items.map((x,n)=>`<button class="wt" type="button" data-n="${n}" aria-label="Open ${esc(x.m.cap||'work')}">${x.m.t==='ig'?igTile(x.m):`<img src="${x.m.th||x.m.src}" alt="" loading="lazy">`}</button>`).join('')}<button class="btn main wo" type="button">${c.deck?'Open the deck':'Open full work'} →</button></div></div>`;
  j.appendChild(d);
- d.querySelectorAll('.wt').forEach(b=>b.onclick=()=>{const x=items[+b.dataset.n];openLb(x.list,x.i)});
+ d.querySelectorAll('.wt').forEach(b=>b.onclick=()=>{const x=items[+b.dataset.n];openItem(x.list,x.i)});
  d.querySelector('.wo').onclick=()=>openCo(k);
 });
 /* creatives gallery + deck viewer + lightbox */
-const thumb=(m,i)=>`<button class="wk" type="button" data-i="${i}" aria-label="Open ${esc(m.cap||'creative '+(i+1))}">${m.t==='ig'?igTile(m):m.t==='vid'?`<video src="${m.src}"${m.poster?` poster="${m.poster}"`:''} muted loop playsinline preload="metadata"></video><span class="pl">▶</span>`:`<img src="${m.th||m.src}" alt="${esc(m.cap||'')}" loading="lazy">`}${m.cap||m.by?`<small>${m.cap?esc(m.cap):''}${m.by?`<i>${esc(m.by)}</i>`:''}</small>`:''}</button>`;
+const thumb=(m,i)=>`<button class="wk" type="button" data-i="${i}" aria-label="Open ${esc(m.cap||'creative '+(i+1))}">${m.t==='ig'?igTile(m):m.t==='vid'?`<video src="${m.src}"${m.poster?` poster="${m.poster}"`:''} muted loop playsinline preload="metadata"></video><span class="pl">▶</span>`:`<img src="${m.th||m.src}" alt="${esc(m.cap||'')}" loading="lazy">${m.pages&&m.pages.length>1?`<span class="pgc">${m.pages.length} pages</span>`:''}`}${m.cap||m.by?`<small>${m.cap?esc(m.cap):''}${m.by?`<i>${esc(m.by)}</i>`:''}</small>`:''}</button>`;
 const deckHTML=d=>`<h4>The deck <em>${d.slides.length} slides</em></h4><div class="dk"><p class="dkt">${esc(d.title)}</p>
  <div class="dv"><img src="${d.slides[0]}" alt="Slide 1 of ${d.slides.length}"><button class="dp" type="button" aria-label="Previous slide">‹</button><button class="dn" type="button" aria-label="Next slide">›</button><span class="dc">1 / ${d.slides.length}</span><button class="df" type="button" aria-label="View full screen">⤢</button></div>
  <div class="dth">${d.slides.map((u,i)=>`<button type="button" data-s="${i}"${i?'':' class="on"'} aria-label="Slide ${i+1}"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div>
@@ -761,7 +766,7 @@ let deckGo=null;
 const swipe=(el,f)=>{let x0=null;el.addEventListener('pointerdown',e=>x0=e.clientX);el.addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)f(e.clientX<x0?1:-1);x0=null})};
 const wire=c=>{deckGo=null;const box=dlg.querySelector('.in');
  const lt=box.querySelector('[data-letter]');if(lt)lt.onclick=()=>openLb([{t:'img',src:c.letter.img,cap:c.letter.label}],0);
- box.querySelectorAll('.wk').forEach((b,k)=>{b.style.setProperty('--k',k);b.onclick=()=>openLb(c.work,+b.dataset.i);const v=b.querySelector('video');if(v&&fine){b.onmouseenter=()=>v.play().catch(()=>{});b.onmouseleave=()=>v.pause()}});
+ box.querySelectorAll('.wk').forEach((b,k)=>{b.style.setProperty('--k',k);b.onclick=()=>openItem(c.work,+b.dataset.i);const v=b.querySelector('video');if(v&&fine){b.onmouseenter=()=>v.play().catch(()=>{});b.onmouseleave=()=>v.pause()}});
  const d=c.deck;if(!d)return;const dv=box.querySelector('.dv'),im=dv.querySelector('img'),ct=dv.querySelector('.dc'),th=[...box.querySelectorAll('.dth button')];let i=0;
  const go=n=>{i=(n+d.slides.length)%d.slides.length;im.classList.remove('sw');void im.offsetWidth;im.src=d.slides[i];im.alt=`Slide ${i+1} of ${d.slides.length}`;im.classList.add('sw');ct.textContent=`${i+1} / ${d.slides.length}`;th.forEach((t,k)=>t.classList.toggle('on',k===i));th[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})};
  deckGo=s=>go(i+s);dv.querySelector('.dp').onclick=()=>go(i-1);dv.querySelector('.dn').onclick=()=>go(i+1);th.forEach((t,k)=>t.onclick=()=>go(k));
@@ -772,6 +777,7 @@ const lbShow=n=>{li2=(n+LI.length)%LI.length;const m=LI[li2],st=lb.querySelector
  st.innerHTML=m.t==='ig'?`<div class="igb"><iframe src="${igUrl(m)}embed/" title="${esc(m.cap||'Instagram')}" allow="encrypted-media; autoplay; clipboard-write" allowfullscreen></iframe><a class="btn main" href="${igUrl(m)}" target="_blank" rel="noopener">Watch on Instagram ↗</a></div>`:m.t==='vid'?`<video src="${m.src}" controls autoplay playsinline${m.poster?` poster="${m.poster}"`:''}></video>`:`<img src="${m.src}" alt="${esc(m.cap||'')}">`;
  lb.querySelector('figcaption').textContent=[m.cap,m.by].filter(Boolean).join(' · ');lb.querySelector('.lc').textContent=LI.length>1?`${li2+1} / ${LI.length}`:'';lb.classList.toggle('one',LI.length<2)};
 const openLb=(items,n)=>{LI=items;lbShow(n);lb.showModal()};
+function openItem(list,i){const m=list[i];if(m.pages&&m.pages.length>1)openLb(m.pages.map((u,k)=>({t:'img',src:u,cap:`${m.cap} · page ${k+1} of ${m.pages.length}`,by:m.by})),0);else openLb(list,i)}
 lb.querySelector('.lp').onclick=()=>lbShow(li2-1);lb.querySelector('.ln').onclick=()=>lbShow(li2+1);lb.querySelector('.x').onclick=()=>lb.close();
 lb.addEventListener('close',()=>{lb.querySelector('.lm').innerHTML=''});
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb.close()});
