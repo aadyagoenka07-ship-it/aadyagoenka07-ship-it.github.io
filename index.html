@@ -349,6 +349,14 @@ body.dlg #cur{opacity:0!important}
 .dth img{width:100%;height:100%;object-fit:cover;display:block}
 .dk>.btn{justify-self:start;min-height:42px;font-size:14px}
 .igt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;color:#fff;background:linear-gradient(150deg,#c9a7ff,#ff9fc8 55%,#ffc59a);text-align:center;transition:transform .6s}
+.igt.im{background:#2a1f33}
+.igt .igc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.igt.im::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 25%,#0000 45%,#000a);z-index:0}
+.igt.im>:not(.igc){position:relative;z-index:1}
+.igt.im .igi,.wdi .igt.im .igi,.wk .igt.im .igi{position:absolute;top:8px;right:8px;width:26px;height:26px;font-size:10px;margin:0}
+.igt.im b,.wk .igt.im b,.wdi .igt.im b{position:absolute;top:8px;left:8px;font:600 11px/1 "Geist Mono",monospace;background:#fffe;color:#2a1f33;border-radius:99px;padding:5px 8px;text-shadow:none}
+.wdi .igt.im b{font-size:9px;padding:4px 6px;top:5px;left:5px}.wdi .igt.im .igi{width:20px;height:20px;font-size:8px;top:5px;right:5px}
+.igt.im::after{background:linear-gradient(#0000 60%,#0007)}
 .igt.p{background:linear-gradient(150deg,#a9c8ff,#c9a7ff 55%,#ffb3d4)}
 .wk:hover .igt{transform:scale(1.05)}
 .igt .igi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffffe0;color:#7a5cd6;font-size:16px;box-shadow:0 8px 20px #6a3fa033}
@@ -658,7 +666,7 @@ const CO={
   did:['Pick the topic and write the hook and script for every Reel, in Hinglish, built to be saved and shared. A video editor then produces it.','Write the captions, post and schedule, then read Insights (reach, saves, follows) to decide what gets made next.','Grew aloo_finance from 35K to 51K followers in one month (+45.7%) with no paid ads, then to 59K.','Published 1–2 pieces a day across carousels and Reels, driving 635K+ views, 51K+ likes and 500+ webinar sign-ups.','Launched The Finance Growth Circle, a 500-member WhatsApp community.','Set up ManyChat comment-to-DM flows so comments on lead-magnet posts turned into captured leads.','Grew @sara_by_yuga from 0 to 2,000 followers in 15 days.','Designed a 10-course business-learning catalogue modelled on Seekho and MasterApp.'],
   tags:['Instagram growth','Hinglish hooks','ManyChat','WhatsApp community','Course design'],
   links:[['aloo_finance on Instagram','https://www.instagram.com/aloo_finance/'],['@sara_by_yuga on Instagram','https://www.instagram.com/sara_by_yuga/']],
-  work:[{t:'ig',k:'reel',id:'Dg-CyCUiix6',cap:'Auto-rickshaw business idea · Day 23',by:'sara_by_yuga · hook & script by me',v:'97.6K'},{t:'ig',k:'reel',id:'DgSiu8XJoEf',cap:'Blinkit franchise, explained · Day 12',by:'sara_by_yuga · hook & script by me',v:'95.2K'},{t:'ig',k:'reel',id:'Dgmukd6xZou',cap:'The matar business · Day 17',by:'sara_by_yuga · hook & script by me',v:'26.2K'},{t:'ig',k:'reel',id:'DgxNf-kRcij',cap:'Mushroom business · comment-to-DM guide',by:'sara_by_yuga · hook & script by me',v:'28.6K'},{t:'ig',k:'p',id:'DgphSvFkZph',cap:'Carousel · MUDRA loan story',by:'sara_by_yuga · topic & caption by me'},{t:'ig',k:'p',id:'Dg7gJCzGLCC',cap:'Carousel · ₹10 lakh loan with no collateral',by:'sara_by_yuga · topic & caption by me'},{t:'img',src:'img/al/founders-1.webp',th:'img/al/founders-t.webp',cap:'Carousel · Meet the founders',by:'aloo_finance · made by me',pages:['img/al/founders-1.webp','img/al/founders-2.webp','img/al/founders-3.webp','img/al/founders-4.webp']},{t:'img',src:'img/profitse-guide.webp',th:'img/profitse-guide-t.webp',cap:'Government business-scheme guide · lead magnet'}],deck:null,letter:''},
+  work:[{t:'ig',k:'reel',id:'Dg-CyCUiix6',th:'img/ig/Dg-CyCUiix6.webp',cap:'Auto-rickshaw business idea · Day 23',by:'sara_by_yuga · hook & script by me',v:'97.6K'},{t:'ig',k:'reel',id:'DgSiu8XJoEf',th:'img/ig/DgSiu8XJoEf.webp',cap:'Blinkit franchise, explained · Day 12',by:'sara_by_yuga · hook & script by me',v:'95.2K'},{t:'ig',k:'reel',id:'Dgmukd6xZou',th:'img/ig/Dgmukd6xZou.webp',cap:'The matar business · Day 17',by:'sara_by_yuga · hook & script by me',v:'26.2K'},{t:'ig',k:'reel',id:'DgxNf-kRcij',th:'img/ig/DgxNf-kRcij.webp',cap:'Mushroom business · comment-to-DM guide',by:'sara_by_yuga · hook & script by me',v:'28.6K'},{t:'ig',k:'p',id:'DgphSvFkZph',th:'img/ig/DgphSvFkZph.webp',cap:'Carousel · MUDRA loan story',by:'sara_by_yuga · topic & caption by me'},{t:'ig',k:'p',id:'Dg7gJCzGLCC',th:'img/ig/Dg7gJCzGLCC.webp',cap:'Carousel · ₹10 lakh loan with no collateral',by:'sara_by_yuga · topic & caption by me'},{t:'img',src:'img/al/founders-1.webp',th:'img/al/founders-t.webp',cap:'Carousel · Meet the founders',by:'aloo_finance · made by me',pages:['img/al/founders-1.webp','img/al/founders-2.webp','img/al/founders-3.webp','img/al/founders-4.webp']},{t:'img',src:'img/profitse-guide.webp',th:'img/profitse-guide-t.webp',cap:'Government business-scheme guide · lead magnet'}],deck:null,letter:''},
  stealth:{n:'CarbonTatva AI',r:'Marketing & Outreach Consultant',d:'May 2026 – Sep 2026 · Remote',ic:'stack',
   ab:'A carbon-intelligence AI company. I worked with its team on a consulting project run with 180 Degrees Consulting MUJ.',
   st:[['66','target enterprises mapped'],['13','industries covered'],['9','competitors benchmarked']],
@@ -711,7 +719,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $$('.cob').forEach(b=>{b.addEventListener('click',()=>openCo(b.dataset.co));});
 
 
-const igTile=m=>`<span class="igt ${m.k}"><span class="igi">${m.k==='reel'?'▶':'▦'}</span><b>${m.v?m.v+' views':m.k==='reel'?'Reel':'Post'}</b><em>Watch on Instagram</em></span>`;
+const igTile=m=>m.th?`<span class="igt ${m.k} im"><img class="igc" src="${m.th}" alt="" loading="lazy"><b>${m.k==='reel'?'▶ '+(m.v||'Reel'):'▦ Post'}</b></span>`:`<span class="igt ${m.k}"><span class="igi">${m.k==='reel'?'▶':'▦'}</span><b>${m.v?m.v+' views':m.k==='reel'?'Reel':'Post'}</b><em>Watch on Instagram</em></span>`;
 const igUrl=m=>`https://www.instagram.com/${m.k}/${m.id}/`;
 /* experience cards: hover opens a work drawer */
 $$('.job[data-job]').forEach(j=>{const k=j.dataset.job,c=CO[k];
