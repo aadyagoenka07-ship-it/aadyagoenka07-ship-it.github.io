@@ -184,7 +184,7 @@ h1 .g{display:inline-block;animation:pop 1s .55s cubic-bezier(.3,1.6,.5,1) both;
 @keyframes hl{0%,20%{background:#2b2228;color:#fff}25%,100%{background:#fff;color:inherit}}
 /* p3 */
 .hb{display:grid;gap:10px}
-.hb div{display:grid;grid-template-columns:90px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13.5px;font-weight:500}
+.hb div{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px;font-weight:500}
 .hb s{display:block;height:20px;border-radius:8px;background:#d7c9ff;text-decoration:none;transform-origin:left;animation:gx 4.5s cubic-bezier(.3,1.3,.5,1) infinite}
 .hb .lk s{background:#ff8fb3}
 .hb div:nth-child(2) s{animation-delay:.15s}.hb div:nth-child(3) s{animation-delay:.3s}
@@ -251,8 +251,8 @@ h1 .g{display:inline-block;animation:pop 1s .55s cubic-bezier(.3,1.6,.5,1) both;
 .wv{position:relative;width:clamp(120px,16vw,170px);margin:0 auto 22px;animation:float 4s ease-in-out infinite alternate}
 .wv img{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 0 0 6px var(--card),0 0 0 8px #c6b3ff66,0 24px 50px #a58cff44;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .wv:hover img{transform:rotate(-6deg) scale(1.06)}
-.hb{position:absolute;left:78%;top:2%;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:7px 12px;font:600 13px Geist,sans-serif;box-shadow:0 10px 24px #2b222818;animation:bob 2.6s ease-in-out infinite alternate}
-@media(max-width:600px){.hb{left:auto;right:62%;border-radius:16px 16px 4px 16px}}
+.hbub{position:absolute;left:78%;top:2%;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:7px 12px;font:600 13px Geist,sans-serif;box-shadow:0 10px 24px #2b222818;animation:bob 2.6s ease-in-out infinite alternate}
+@media(max-width:600px){.hbub{left:auto;right:62%;border-radius:16px 16px 4px 16px}}
 .ct h2{font-size:clamp(52px,9vw,130px)}
 .ct h2 em{background-size:200% 100%;animation:shift 6s linear infinite}
 .ct p{color:var(--soft);max-width:52ch;margin:20px auto 0}
@@ -508,6 +508,24 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
  <div class="wrap">
   <div class="head rv"><div><span class="kick">Selected work</span><h2>My <em>projects</em></h2></div><p>Problem, what I did, what changed. Hover a card to tilt it.</p></div>
   <div class="proj">
+   <article class="pc rv" style="--c:#e4f4ea">
+    <div><span class="tg">Performance marketing · The Crochet Nest · Meta Ads</span><h3>Handmade gifts, found on Meta</h3>
+     <dl><div><dt>Goal</dt><dd>Get a handmade crochet brand seen by gift buyers aged 18–35 in and around Deoghar, and turn that into Instagram enquiries.</dd></div>
+     <div><dt>What I did</dt><dd>Planned and managed the campaign end to end on a ₹5,000 budget: three creative angles (product, gifting, personalisation), Click-to-Instagram-DM ads, optimised on cost per conversation.</dd></div>
+     <div><dt>Projected</dt><dd class="r">30K–60K reach, 400–900 link clicks and 40–100 DM enquiries, at ₹50–125 per conversation.</dd></div></dl>
+     <ul class="tools"><li>Meta Ads Manager</li><li>Instagram DMs</li><li>Canva</li></ul></div>
+    <div class="pv">
+     <span class="mut">₹5,000 forecast</span>
+     <div class="hb">
+      <div><span>Reach</span><s style="width:100%"></s><span>30–60K</span></div>
+      <div><span>Clicks</span><s style="width:52%"></s><span>400–900</span></div>
+      <div class="lk"><span>DM chats</span><s style="width:24%"></s><span>40–100</span></div>
+     </div>
+     <span class="mut">creative angles tested</span>
+     <div class="hooks"><span>product</span><span>gifting</span><span>personalised</span></div>
+    </div>
+    <span class="no">01</span>
+   </article>
    <article class="pc rv" style="--c:#efe7ff">
     <div><span class="tg">Lifecycle · <a class="ig" href="https://www.instagram.com/aloo_finance/" target="_blank" rel="noopener">aloo_finance</a> by ProfitSe</span><h3>From comment to community</h3>
      <dl><div><dt>Problem</dt><dd>Comments weren't turning into leads or repeat engagement.</dd></div>
@@ -520,7 +538,7 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
      <div class="dm">Here you go: the 5 documents you need for a business loan.</div>
      <div class="wa"><div><b>The Finance Growth Circle</b><br><span class="mut" style="background:none;padding:0">WhatsApp community · 500 members</span></div><span>New session: Mutual Funds Made Simple. Save your seat.</span></div>
     </div>
-    <span class="no">01</span>
+    <span class="no">02</span>
    </article>
    <article class="pc rv" style="--c:#ffe6ee">
     <div><span class="tg">Social growth · <a class="ig" href="https://www.instagram.com/aloo_finance/" target="_blank" rel="noopener">aloo_finance</a> by ProfitSe</span><h3>35K to 59K, ₹0 on ads</h3>
@@ -535,7 +553,7 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
      <span class="mut">hook types tested</span>
      <div class="hooks"><span>number</span><span>question</span><span>story</span><span>countdown</span></div>
     </div>
-    <span class="no">02</span>
+    <span class="no">03</span>
    </article>
    <article class="pc rv" style="--c:#ffeedd">
     <div><span class="tg">Case competition · CASEX '26 · The Casebusters</span><h3>Trust, not awareness</h3>
@@ -552,7 +570,7 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
      </div>
      <div class="tix"><div><b>Trial Pass</b><span>From trust us to see for yourself</span></div><div class="n">30<small>days</small></div></div>
     </div>
-    <span class="no">03</span>
+    <span class="no">04</span>
    </article>
   </div>
  </div>
@@ -604,7 +622,7 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
 
 <section id="contact" class="ct">
  <div class="wrap rv">
-  <div class="wv"><img src="img/wave.webp" alt="Aadya waving hello" width="558" height="560" loading="lazy"><span class="hb">Hi! 👋 Let's talk</span></div>
+  <div class="wv"><img src="img/wave.webp" alt="Aadya waving hello" width="558" height="560" loading="lazy"><span class="hbub">Hi! 👋 Let's talk</span></div>
   <span class="kick" style="justify-content:center">Contact</span>
   <h2>Let's grow <em>something</em> <i class="ic wave" data-i="spark" style="width:.6em;height:.6em"></i></h2>
   <p>Open to growth and performance marketing roles and internships, wherever the numbers matter.</p>
