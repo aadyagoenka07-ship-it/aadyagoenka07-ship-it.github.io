@@ -30,9 +30,9 @@
   const S=P.map((p,i)=>{const n=P[Math.max(0,i-1)],m=P[Math.min(N-1,i+1)];let tx=n.x-m.x,ty=n.y-m.y,l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
    const u=i/(N-1),o=Math.sin(ph-i*.33)*amp*Math.pow(u,1.6)*2;return{x:p.x-ty*o,y:p.y+tx*o,nx:-ty,ny:tx,tx,ty,u}});
   const E=(i,s,f=1)=>{const p=S[i],k=w(p.u)*sc*f;return{x:p.x+p.nx*k*s,y:p.y+p.ny*k*s}};
-  function smooth(pts){x.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length-1;i++){const mxp=(pts[i].x+pts[i+1].x)/2,myp=(pts[i].y+pts[i+1].y)/2;x.quadraticCurveTo(pts[i].x,pts[i].y,mxp,myp)}const l=pts[pts.length-1];x.lineTo(l.x,l.y)}
+  function smooth(pts,cont){cont?x.lineTo(pts[0].x,pts[0].y):x.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length-1;i++){const mxp=(pts[i].x+pts[i+1].x)/2,myp=(pts[i].y+pts[i+1].y)/2;x.quadraticCurveTo(pts[i].x,pts[i].y,mxp,myp)}const l=pts[pts.length-1];x.lineTo(l.x,l.y)}
   function body(){const L=[],R=[];for(let i=0;i<N;i++){L.push(E(i,1));R.push(E(i,-1))}
-   const h=S[0],k=w(0)*sc;x.beginPath();smooth(L);smooth(R.reverse());
+   const h=S[0],k=w(0)*sc;x.beginPath();smooth(L);smooth(R.reverse(),true);
    x.arc(h.x,h.y,k,Math.atan2(-h.ny,-h.nx),Math.atan2(h.ny,h.nx),false);x.closePath()}
   function tail(col){const e=S[N-1],b=S[N-4],ang=Math.atan2(e.y-b.y,e.x-b.x)+Math.sin(ph-N*.33-.6)*.35;
    x.save();x.translate(e.x,e.y);x.rotate(ang);x.scale(sc,sc);const f=Math.sin(ph*1.1)*2.2;
@@ -49,8 +49,7 @@
    const gr=x.createLinearGradient(S[0].x,S[0].y,S[N-1].x,S[N-1].y);gr.addColorStop(0,'#fffbf8');gr.addColorStop(1,'#f6eefc');x.fillStyle=gr;x.fill();
    x.save();body();x.clip();
    for(const [i,s,r,cl] of SPOTS){const p=S[i],k=w(p.u)*sc;x.beginPath();x.ellipse(p.x+p.nx*k*s,p.y+p.ny*k*s,r*sc,r*.7*sc,Math.atan2(p.ty,p.tx),0,7);x.fillStyle=cl;x.globalAlpha=.9;x.fill()}
-   x.globalAlpha=.35;x.lineWidth=1.2;x.strokeStyle='#fff';x.beginPath();smooth(S.slice(1,N-3).map((p,i)=>({x:p.x+p.nx*1.5,y:p.y+p.ny*1.5})));x.stroke();
-   x.globalAlpha=1;x.restore();
+      x.globalAlpha=1;x.restore();
    body();x.strokeStyle='rgba(110,80,150,.22)';x.lineWidth=.7;x.stroke();
    const h=S[1],k=w(h.u)*sc*.6;for(const s of[1,-1]){x.beginPath();x.arc(h.x+h.nx*k*s+h.tx*1.2,h.y+h.ny*k*s+h.ty*1.2,1.15*sc,0,7);x.fillStyle='#2a1f33';x.fill()}}
   x.save();x.translate(5,8);x.globalAlpha=.14;draw('#3b2550');x.restore();
