@@ -809,5 +809,67 @@ requestAnimationFrame(frame);
 addEventListener('load',fitRot);document.fonts?.ready.then(fitRot);fitRot();
 }
 </script>
+<canvas id="koi" aria-hidden="true"></canvas>
+<style>
+#koi{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;display:none}
+html.koi #koi{display:block}
+html.koi #cur{display:none!important}
+html.koi:not(:has(dialog[open])) body,html.koi:not(:has(dialog[open])) body *{cursor:none!important}
+html.koi:has(dialog[open]) #koi{display:none}
+</style>
+<script>
+(()=>{
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.getElementById('koi'),x=c.getContext('2d');let W,H,D;
+ const fit=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D};fit();addEventListener('resize',fit);
+ const N=16,SEG=4.6,MAXW=9.5;const P=Array.from({length:N},(_,i)=>({x:-60-i*SEG,y:-60}));
+ let mx=-60,my=-60,on=false,hov=0,hovT=0,sp=0;const rip=[];
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;if(!on){on=true;document.documentElement.classList.add('koi');P.forEach((p,i)=>{p.x=mx-i*SEG;p.y=my})}
+  hovT=e.target.closest&&e.target.closest('a,button,[role=button],.wt,.wk,.job,summary,label')?1:0},{passive:true});
+ document.addEventListener('pointerleave',()=>{mx=-200;my=-200});
+ addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')rip.push({x:e.clientX,y:e.clientY,t:0})});
+ const w=u=>MAXW*(u<.18?.55+2.5*u:Math.pow(1-(u-.18)/.82,.85)*1+.08);
+ function frame(t){requestAnimationFrame(frame);if(!on)return;t/=1000;
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+  hov+=(hovT-hov)*.15;
+  // ripples
+  for(let i=rip.length;i--;){const r=rip[i];r.t+=.022;if(r.t>1){rip.splice(i,1);continue}
+   for(const k of[0,.35]){const q=r.t-k;if(q<0)continue;x.beginPath();x.ellipse(r.x,r.y,6+q*46,(6+q*46)*.62,0,0,7);x.strokeStyle=`rgba(190,150,235,${(1-q)*.55})`;x.lineWidth=1.6;x.stroke()}}
+  const ox=P[0].x,oy=P[0].y;P[0].x=mx;P[0].y=my;const v=Math.hypot(mx-ox,my-oy);sp+=(Math.min(v,30)-sp)*.1;
+  for(let i=1;i<N;i++){const a=P[i-1],b=P[i];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;b.x=a.x+dx/d*SEG;b.y=a.y+dy/d*SEG}
+  const sc=1+hov*.18,amp=1.4+Math.min(sp,12)*.12,fr=5+Math.min(sp,20)*.35;
+  // spine with swim wave
+  const S=P.map((p,i)=>{const n=P[Math.max(0,i-1)],m=P[Math.min(N-1,i+1)];let tx=n.x-m.x,ty=n.y-m.y,l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
+   const u=i/(N-1),o=Math.sin(t*fr-i*.55)*amp*u*u*1.6;return{x:p.x+(-ty)*o,y:p.y+tx*o,nx:-ty,ny:tx,tx,ty,u}});
+  const g=(i,s)=>{const p=S[i],k=w(p.u)*sc;return[p.x+p.nx*k*s,p.y+p.ny*k*s]};
+  x.save();
+  // shadow under water
+  x.translate(5,7);x.globalAlpha=.16;drawBody('#3b2550',true);x.restore();
+  x.save();drawFins();drawBody(null,false);x.restore();
+  function body(){x.beginPath();x.moveTo(...g(0,1));for(let i=1;i<N;i++)x.lineTo(...g(i,1));for(let i=N-1;i>=0;i--)x.lineTo(...g(i,-1));
+   // round snout
+   const h=S[0],k=w(0)*sc;x.arc(h.x,h.y,k,Math.atan2(-h.ny,-h.nx),Math.atan2(h.ny,h.nx),false);x.closePath()}
+  function tail(col){const e=S[N-1],b=S[N-3],ang=Math.atan2(e.y-b.y,e.x-b.x),sw=Math.sin(t*fr-N*.55)*.45;
+   x.save();x.translate(e.x,e.y);x.rotate(ang+sw*.5);x.scale(sc,sc);x.beginPath();x.moveTo(-2,0);x.bezierCurveTo(8,-4,14,-13,19,-11);x.quadraticCurveTo(13,-2,15,0);x.quadraticCurveTo(13,2,19,11);x.bezierCurveTo(14,13,8,4,-2,0);
+   x.fillStyle=col||'rgba(255,170,130,.75)';x.fill();x.restore()}
+  function drawBody(col,sh){tail(col);body();
+   if(sh){x.fillStyle=col;x.fill();return}
+   const gr=x.createLinearGradient(S[0].x,S[0].y,S[N-1].x,S[N-1].y);gr.addColorStop(0,'#fffaf3');gr.addColorStop(1,'#fdeee6');x.fillStyle=gr;x.fill();
+   x.save();body();x.clip();
+   for(const [i,s,r,cl] of [[2,.35,7.5,'#ff8e5e'],[6,-.4,8,'#ff9c6b'],[9,.5,6,'#f6b26b'],[12,-.2,5,'#ff8e5e'],[4,-.9,3.5,'#c9a0f0']]){const p=S[i],k=w(p.u)*sc;
+    x.beginPath();x.ellipse(p.x+p.nx*k*s,p.y+p.ny*k*s,r*sc,r*.72*sc,Math.atan2(p.ty,p.tx),0,7);x.fillStyle=cl;x.globalAlpha=.88;x.fill()}
+   x.globalAlpha=1;x.restore();
+   body();x.strokeStyle='rgba(120,80,110,.25)';x.lineWidth=.8;x.stroke();
+   // eyes
+   const h=S[1],k=w(S[1].u)*sc*.62;for(const s of[1,-1]){x.beginPath();x.arc(h.x+h.nx*k*s+h.tx*1.5,h.y+h.ny*k*s+h.ty*1.5,1.25*sc,0,7);x.fillStyle='#2a1f33';x.fill()}}
+  function drawFins(){const p=S[3],fl=Math.sin(t*fr*.8)*.35;for(const s of[1,-1]){const k=w(p.u)*sc;
+    x.save();x.translate(p.x+p.nx*k*s*.8,p.y+p.ny*k*s*.8);x.rotate(Math.atan2(-p.ty,-p.tx)+s*(.9+fl));x.scale(sc,sc);
+    x.beginPath();x.ellipse(5,0,7,3.2,0,0,7);x.fillStyle='rgba(255,190,160,.7)';x.fill();x.restore()}
+   const q=S[8],k2=w(q.u)*sc;for(const s of[1,-1]){x.save();x.translate(q.x+q.nx*k2*s*.7,q.y+q.ny*k2*s*.7);x.rotate(Math.atan2(-q.ty,-q.tx)+s*(1.1-fl*.6));x.scale(sc,sc);
+    x.beginPath();x.ellipse(3.5,0,4.5,2,0,0,7);x.fillStyle='rgba(255,190,160,.6)';x.fill();x.restore()}}
+ }
+ requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
