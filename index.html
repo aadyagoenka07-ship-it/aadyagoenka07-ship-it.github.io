@@ -405,9 +405,9 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
 .pdate{font:500 12px "Geist Mono",monospace;color:#fffc;text-align:center;margin-bottom:12px}
 .nf{background:#ffffffd9;backdrop-filter:blur(8px);border-radius:20px;padding:11px 14px;opacity:0;transform:translateY(-24px) scale(.96);transition:opacity .5s,transform .7s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(.4s + var(--d)*.45s)}
 .phone.in .nf,.phone:not(.rv) .nf{opacity:1;transform:none}
-.nf .na{display:flex;align-items:center;gap:6px;font:500 10.5px "Geist Mono",monospace;color:var(--soft);margin-bottom:3px}
+.nf .na{display:flex;align-items:center;gap:6px;font:500 10.5px "Geist Mono",monospace;color:#7d7078;margin-bottom:3px}
 .nf .na img{width:16px;height:16px;border-radius:5px}
-.nf b{font-size:14px}.nf p{font-size:13px;line-height:1.35;color:#4a3d55;margin:2px 0 0}
+.nf b{font-size:14px;color:#2a1f33}.nf p{font-size:13px;line-height:1.35;color:#4a3d55;margin:2px 0 0}
 @media(max-width:760px){.adm{grid-template-columns:minmax(0,1fr)}.ptime{font-size:52px}.phone{aspect-ratio:auto;width:min(100%,320px);padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{transform:none;opacity:1}#cur{display:none}}
 </style>
@@ -416,7 +416,7 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
 <div class="bgw"><div class="bgb bg1"></div><div class="bgb bg2"></div><div class="bgb bg3"></div></div>
 <div id="bar"></div><div id="cur"></div>
 
-<nav id="nav"><a class="lg" href="#top" aria-label="Back to top"><img src="img/logo.webp" alt="" width="36" height="36"></a><a href="#exp">Experience</a><a href="#work">Work</a><a class="x" href="#notes">Writing</a><a href="#contact">Contact</a></nav>
+<nav id="nav"><a class="lg" href="#top" aria-label="Back to top"><img src="img/logo.webp" alt="" width="36" height="36"></a><a href="#exp">Experience</a><a href="#work">Projects</a><a class="x" href="#notes">Writing</a><a href="#contact">Contact</a></nav>
 
 <header class="hero" id="top">
  <div>
@@ -497,7 +497,7 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
 
 <section id="work">
  <div class="wrap">
-  <div class="head rv"><div><span class="kick">Selected work</span><h2>Case <em>studies</em></h2></div><p>Problem, what I did, what changed. Hover a card to tilt it.</p></div>
+  <div class="head rv"><div><span class="kick">Selected work</span><h2>My <em>projects</em></h2></div><p>Problem, what I did, what changed. Hover a card to tilt it.</p></div>
   <div class="proj">
    <article class="pc rv" style="--c:#efe7ff">
     <div><span class="tg">Lifecycle · <a class="ig" href="https://www.instagram.com/aloo_finance/" target="_blank" rel="noopener">aloo_finance</a> by ProfitSe</span><h3>From comment to community</h3>
@@ -544,26 +544,6 @@ dialog#lb::backdrop{background:#140f17ee;backdrop-filter:blur(10px)}
      <div class="tix"><div><b>Trial Pass</b><span>From trust us to see for yourself</span></div><div class="n">30<small>days</small></div></div>
     </div>
     <span class="no">03</span>
-   </article>
-  </div>
- </div>
-</section>
-
-<section id="projects">
- <div class="wrap">
-  <div class="head rv"><div><span class="kick">Side projects</span><h2>On my <em>desk</em></h2></div><p>Work I'm doing on my own, outside any internship. Results go up when they're done.</p></div>
-  <div class="pjg">
-   <article class="pj2 rv" style="--p:45%">
-    <span class="pst"><b></b>In progress</span><i class="ic" data-i="chat"></i>
-    <h3>Comment-to-DM teardown</h3>
-    <p>I'm testing the comment-to-DM journeys of 10 Indian brands and creators: how fast the DM lands, what it promises, and what it asks for next.</p>
-    <div class="pbar"><span></span></div><small>Output: a scored teardown and what I'd change</small>
-   </article>
-   <article class="pj2 rv" style="--p:25%">
-    <span class="pst"><b></b>In progress</span><i class="ic" data-i="save"></i>
-    <h3>What gets saved</h3>
-    <p>An audit of 50 posts from a finance creator: which hooks earn saves, which formats get shared, and what to post more of.</p>
-    <div class="pbar"><span></span></div><small>Output: a short audit with a posting plan</small>
    </article>
   </div>
  </div>
