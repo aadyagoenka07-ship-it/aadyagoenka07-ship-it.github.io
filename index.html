@@ -815,7 +815,8 @@ addEventListener('load',fitRot);document.fonts?.ready.then(fitRot);fitRot();
 html.koi #koi{display:block}
 html.koi #cur{display:none!important}
 html.koi:not(:has(dialog[open])) body,html.koi:not(:has(dialog[open])) body *{cursor:none!important}
-html.koi:has(dialog[open]) #koi{display:none}
+html.koi-auto #koi{display:block}
+html.koi:has(dialog[open]) #koi,html.koi-auto:has(dialog[open]) #koi{display:none}
 </style>
 <script src="js/koi.js" defer></script>
 </body>
